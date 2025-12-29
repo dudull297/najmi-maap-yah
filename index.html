@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan untuk Najmi</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* --- Background: Bintang & Bulan --- */
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--duration) infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .moon {
+            position: absolute;
+            top: 50px;
+            right: 80px;
+            width: 80px;
+            height: 80px;
+            background: #f1c40f;
+            border-radius: 50%;
+            box-shadow: 0 0 40px rgba(241, 196, 15, 0.5);
+            z-index: 1;
+        }
+
+        .moon::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            border-radius: 50%;
+        }
+
+        .shooting-star {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, white, transparent);
+            animation: shoot var(--duration) linear infinite;
+            opacity: 0;
+            z-index: 1;
+        }
+
+        @keyframes shoot {
+            0% { transform: translateX(0) translateY(0) rotate(-45deg) scale(0); opacity: 0; }
+            10% { opacity: 1; scale(1); }
+            100% { transform: translateX(-600px) translateY(600px) rotate(-45deg) scale(1); opacity: 0; }
+        }
+
+        /* --- Amplop Surat --- */
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            z-index: 10;
+            margin-top: 100px; /* Memberi ruang untuk surat saat ditarik ke atas */
+        }
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: #2c3e50;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Penutup Amplop */
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            z-index: 4;
+            border-top: 110px solid #34495e;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            transform-origin: top;
+            transition: transform 0.5s 0.3s; /* Delay sedikit agar serasi */
+        }
+
+        /* Sisi Kiri & Kanan Amplop */
+        .envelope::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            z-index: 3;
+            border-top: 100px solid transparent;
+            border-bottom: 100px solid transparent;
+            border-left: 150px solid #2c3e50;
+            border-right: 150px solid #243342;
+        }
+
+        /* Bagian bawah amplop */
+        .front-bottom {
+            position: absolute;
+            bottom: 0;
+            width: 0;
+            height: 0;
+            border-bottom: 100px solid #1a252f;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            z-index: 4;
+        }
+
+        /* Kertas Surat */
+        .letter {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            width: 280px;
+            height: 350px; /* Lebih tinggi dari amplop */
+            background: #fff;
+            padding: 20px;
+            box-sizing: border-box;
+            transition: transform 0.8s ease-in-out;
+            z-index: 2;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            border-radius: 5px;
+            color: #333;
+            text-align: center;
+        }
+
+        .letter h2 {
+            font-size: 1.1rem;
+            color: #d35400;
+            margin-top: 0;
+        }
+
+        .letter p {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #444;
+        }
+
+        /* --- State Terbuka --- */
+        .envelope-wrapper.open .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 1; /* Supaya pindah ke belakang saat terbuka */
+        }
+
+        .envelope-wrapper.open .letter {
+            transform: translateY(-200px); /* Narik surat ke atas */
+        }
+
+        .click-hint {
+            position: absolute;
+            bottom: -40px;
+            width: 100%;
+            text-align: center;
+            color: #f1c40f;
+            font-size: 0.9rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+    </style>
+</head>
+<body>
+
+    <div class="stars" id="starField"></div>
+    <div class="moon"></div>
+
+    <div class="envelope-wrapper" id="letterBox" onclick="toggleLetter()">
+        <div class="envelope">
+            <div class="front-bottom"></div>
+            <div class="letter">
+                <h2>Dear Bintang Malam✨</h2>
+                <p>
+                    najmiiii maap yah jangan marah marah lagi, nanti ceoet pendek sama bau, okeh maap kalau becanda guweh berlebihan, guweh janji semua ss an tuh ga akan ada yang tahu selain kita serius sumoah okehhh jangan marah lagi yah, jangan lupa minum susu 
+                </p>
+                <span style="font-size: 30px;">🥛🥛🥛</span>
+            </div>
+        </div>
+        <div class="click-hint">Klik untuk Membuka Pesan</div>
+    </div>
+
+    <script>
+        function toggleLetter() {
+            document.getElementById('letterBox').classList.toggle('open');
+        }
+
+        const starField = document.getElementById('starField');
+
+        // Bintang Statis
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3 + 'px';
+            star.style.width = size; star.style.height = size;
+            star.style.top = Math.random() * 100 + '%';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+            starField.appendChild(star);
+        }
+
+        // Bintang Jatuh
+        function createShootingStar() {
+            const sStar = document.createElement('div');
+            sStar.className = 'shooting-star';
+            sStar.style.top = (Math.random() * 40) + '%';
+            sStar.style.left = (Math.random() * 100 + 30) + '%';
+            sStar.style.width = (Math.random() * 100 + 50) + 'px';
+            sStar.style.setProperty('--duration', (Math.random() * 2 + 1) + 's');
+            starField.appendChild(sStar);
+            setTimeout(() => { sStar.remove(); }, 3000);
+        }
+
+        setInterval(createShootingStar, 2500);
+    </script>
+</body>
+</html>
